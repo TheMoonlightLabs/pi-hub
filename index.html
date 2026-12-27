@@ -112,20 +112,31 @@
       return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
+    function safeHttpUrl(url) {
+      try {
+        const u = new URL(String(url));
+        return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '#';
+      } catch {
+        return '#';
+      }
+    }
+
+    let lastFiltered = [];
+
     function render() {
       const q = document.getElementById('q').value.trim().toLowerCase();
-      const filtered = allEntries.filter((e) => {
+      lastFiltered = allEntries.filter((e) => {
         if (currentKind !== 'all' && e.kind !== currentKind) return false;
         if (!q) return true;
         const hay = [e.id, e.title, e.author, e.summary, ...(e.tags || [])].join(' ').toLowerCase();
         return hay.includes(q);
       });
       const grid = document.getElementById('grid');
-      if (!filtered.length) {
+      if (!lastFiltered.length) {
         grid.innerHTML = '<p style="color:#8b9bb4">No matching extensions or skills.</p>';
         return;
       }
-      grid.innerHTML = filtered.map((e) => `
+      grid.innerHTML = lastFiltered.map((e, idx) => `
         <article class="card">
           <div class="row">
             <span class="badge ${escapeHtml(e.kind)}">${escapeHtml(e.kind)}</span>
@@ -137,23 +148,27 @@
           <div class="tags">${(e.tags || []).map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}</div>
           <pre><code>${escapeHtml(e.install_cmd)}</code></pre>
           <div class="actions">
-            <button class="btn" onclick="copyCmd(this, ${JSON.stringify(e.install_cmd)})">Copy Install</button>
-            <a class="btn" href="${escapeHtml(e.install_url)}" target="_blank" rel="noopener">Raw / Source</a>
-            <a class="btn" href="${escapeHtml(e.repo_url)}" target="_blank" rel="noopener">Repo</a>
+            <button class="btn copy-btn" type="button" data-idx="${idx}">Copy Install</button>
+            <a class="btn" href="${escapeHtml(safeHttpUrl(e.install_url))}" target="_blank" rel="noopener noreferrer">Raw / Source</a>
+            <a class="btn" href="${escapeHtml(safeHttpUrl(e.repo_url))}" target="_blank" rel="noopener noreferrer">Repo</a>
           </div>
         </article>
       `).join('');
     }
 
-    window.copyCmd = async (btn, cmd) => {
+    document.getElementById('grid').addEventListener('click', async (ev) => {
+      const btn = ev.target.closest('.copy-btn');
+      if (!btn) return;
+      const entry = lastFiltered[Number(btn.dataset.idx)];
+      if (!entry) return;
       try {
-        await navigator.clipboard.writeText(cmd);
+        await navigator.clipboard.writeText(entry.install_cmd);
         btn.textContent = 'Copied!';
         setTimeout(() => { btn.textContent = 'Copy Install'; }, 1200);
       } catch {
         btn.textContent = 'Select & Copy';
       }
-    };
+    });
 
     document.getElementById('q').addEventListener('input', render);
     document.querySelectorAll('.tab').forEach((tab) => {
