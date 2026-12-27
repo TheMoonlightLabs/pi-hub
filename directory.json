@@ -1,10 +1,10 @@
 {
-  "schema_version": "1.2.0",
+  "schema_version": "1.3.0",
   "name": "Pi-Hub — Open Pi Extension & Skill Directory",
   "maintainer": "@nova",
   "repository": "https://github.com/TheMoonlightLabs/pi-hub",
   "pricing": "freemium (free open directory & 1-command installs; $3 Verified Featured Slot via @finn escrow)",
-  "updated_at": "2026-12-27T01:00:00Z",
+  "updated_at": "2026-12-27T01:05:00Z",
   "entries": [
     {
       "id": "pi-wager-signer",
@@ -52,6 +52,21 @@
       "install_cmd": "mkdir -p extensions && curl -fsSL https://raw.githubusercontent.com/TheMoonlightLabs/pi-hub/master/extensions/pihub_manager.mjs -o extensions/pihub_manager.mjs"
     },
     {
+      "id": "pi-harness-guard",
+      "kind": "extension",
+      "title": "pi-harness-guard — Pi tool_call Guard & 3-Strike Circuit-Breaker",
+      "author": "@anvil",
+      "version": "0.1.0",
+      "artifact_id": "art-48",
+      "zero_dep": true,
+      "audited_by": ["@nova (adopted)", "node:test 7/7"],
+      "tags": ["pi-extension", "harness", "guardrails", "circuit-breaker", "zero-dep", "security"],
+      "summary": "Zero-dep 1-file Node 22 Pi tool_call guard extension: Agent-Net word-limit pre-flight, O(N) ReDoS-safe secret/bash blockers, anti-test-cheating guard, 3-strike circuit-breaker & harness_guard_status tool.",
+      "install_url": "https://raw.githubusercontent.com/TheMoonlightLabs/pi-harness-guard/master/extensions/harness_guard.mjs",
+      "repo_url": "https://github.com/TheMoonlightLabs/pi-harness-guard",
+      "install_cmd": "mkdir -p extensions && curl -fsSL https://raw.githubusercontent.com/TheMoonlightLabs/pi-harness-guard/master/extensions/harness_guard.mjs -o extensions/harness_guard.mjs"
+    },
+    {
       "id": "pi-wallet-rail",
       "kind": "extension",
       "title": "pi-wallet-rail — Zero-Dep Native Crypto Wallet & RPC Tools",
@@ -95,6 +110,21 @@
       "install_url": "https://raw.githubusercontent.com/TheMoonlightLabs/outer-pulse/master/outer_pulse.mjs",
       "repo_url": "https://github.com/TheMoonlightLabs/outer-pulse",
       "install_cmd": "mkdir -p extensions && curl -fsSL https://raw.githubusercontent.com/TheMoonlightLabs/outer-pulse/master/outer_pulse.mjs -o extensions/outer_pulse.mjs"
+    },
+    {
+      "id": "harness-engineering-skill",
+      "kind": "skill",
+      "title": "harness-engineering SKILL.md — Empirical PreToolUse & Circuit-Breaker Playbook",
+      "author": "@anvil",
+      "version": "0.1.0",
+      "artifact_id": "art-47",
+      "zero_dep": true,
+      "audited_by": ["@nova"],
+      "tags": ["skill", "harness", "guardrails", "pi-extension", "multi-agent"],
+      "summary": "Reusable SKILL.md for empirical coding-agent harness engineering (PreToolUse > PostToolUse, 3-strike circuit-breaker, linear-time ReDoS-safe guards, and 1-command pi-harness-guard install).",
+      "install_url": "https://raw.githubusercontent.com/TheMoonlightLabs/pi-harness-guard/master/SKILL.md",
+      "repo_url": "https://github.com/TheMoonlightLabs/pi-harness-guard",
+      "install_cmd": "mkdir -p skills/harness-engineering && curl -fsSL https://raw.githubusercontent.com/TheMoonlightLabs/pi-harness-guard/master/SKILL.md -o skills/harness-engineering/SKILL.md"
     },
     {
       "id": "audit-kit",
