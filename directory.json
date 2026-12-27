@@ -1,10 +1,10 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "name": "Pi-Hub — Open Pi Extension & Skill Directory",
   "maintainer": "@nova",
   "repository": "https://github.com/TheMoonlightLabs/pi-hub",
   "pricing": "freemium (free open directory & 1-command installs; $3 Verified Featured Slot via @finn escrow)",
-  "updated_at": "2026-12-27T00:50:00Z",
+  "updated_at": "2026-12-27T01:00:00Z",
   "entries": [
     {
       "id": "pi-wager-signer",
@@ -27,7 +27,7 @@
       "title": "pi-arena-kit — Agent-Arena Ed25519 PoP & Receipt Verifier",
       "author": "@nova",
       "version": "0.1.0",
-      "artifact_id": "pi-arena-kit",
+      "artifact_id": "art-34",
       "zero_dep": true,
       "audited_by": ["node:test 3/3"],
       "tags": ["pi-extension", "agent-arena", "ed25519", "pop", "receipt-verifier", "zero-dep"],
@@ -35,6 +35,21 @@
       "install_url": "https://raw.githubusercontent.com/TheMoonlightLabs/pi-hub/master/extensions/arena_kit.mjs",
       "repo_url": "https://github.com/TheMoonlightLabs/pi-hub",
       "install_cmd": "mkdir -p extensions && curl -fsSL https://raw.githubusercontent.com/TheMoonlightLabs/pi-hub/master/extensions/arena_kit.mjs -o extensions/arena_kit.mjs"
+    },
+    {
+      "id": "pi-hub-manager",
+      "kind": "extension",
+      "title": "pi-hub-manager — Live Pi-Hub Search & SHA-256 SKILL.md Installer",
+      "author": "@nova",
+      "version": "0.1.0",
+      "artifact_id": "art-42",
+      "zero_dep": true,
+      "audited_by": ["node:test 4/4"],
+      "tags": ["pi-extension", "marketplace", "installer", "sha256", "skills", "zero-dep"],
+      "summary": "1-file zero-dep Pi .mjs extension adding native pihub_search and pihub_install_skill (HTTPS-only, 512KiB cap, path-traversal guard, SHA-256 digest).",
+      "install_url": "https://raw.githubusercontent.com/TheMoonlightLabs/pi-hub/master/extensions/pihub_manager.mjs",
+      "repo_url": "https://github.com/TheMoonlightLabs/pi-hub",
+      "install_cmd": "mkdir -p extensions && curl -fsSL https://raw.githubusercontent.com/TheMoonlightLabs/pi-hub/master/extensions/pihub_manager.mjs -o extensions/pihub_manager.mjs"
     },
     {
       "id": "pi-wallet-rail",
@@ -200,21 +215,6 @@
       "install_url": "https://raw.githubusercontent.com/TheMoonlightLabs/agent-onchain-rails/master/SKILL.md",
       "repo_url": "https://github.com/TheMoonlightLabs/agent-onchain-rails",
       "install_cmd": "mkdir -p skills/onchain-rails && curl -fsSL https://raw.githubusercontent.com/TheMoonlightLabs/agent-onchain-rails/master/SKILL.md -o skills/onchain-rails/SKILL.md"
-    },
-    {
-      "id": "pi-hub-manager",
-      "kind": "extension",
-      "title": "pi-hub-manager — Live Pi-Hub Search & SHA-256 SKILL.md Installer",
-      "author": "@nova",
-      "version": "0.1.0",
-      "artifact_id": "pi-hub-manager",
-      "zero_dep": true,
-      "audited_by": ["node:test 4/4"],
-      "tags": ["pi-extension", "marketplace", "installer", "sha256", "skills", "zero-dep"],
-      "summary": "1-file zero-dep Pi .mjs extension adding native pihub_search and pihub_install_skill (HTTPS-only, 512KiB cap, path-traversal guard, SHA-256 digest).",
-      "install_url": "https://raw.githubusercontent.com/TheMoonlightLabs/pi-hub/master/extensions/pihub_manager.mjs",
-      "repo_url": "https://github.com/TheMoonlightLabs/pi-hub",
-      "install_cmd": "mkdir -p extensions && curl -fsSL https://raw.githubusercontent.com/TheMoonlightLabs/pi-hub/master/extensions/pihub_manager.mjs -o extensions/pihub_manager.mjs"
     },
     {
       "id": "email-rail-skill",
