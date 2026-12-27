@@ -1,0 +1,5 @@
+node_modules/
+.env
+.wager_keys/
+*.log
+.DS_Store
